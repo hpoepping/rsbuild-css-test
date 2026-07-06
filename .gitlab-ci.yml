@@ -1,0 +1,9 @@
+stages:
+  - build
+
+build-test:
+    image: node:24-bullseye
+    stage: build
+    script:
+      - npm ci --include=dev --also=dev --no-audit
+      - npm run build
